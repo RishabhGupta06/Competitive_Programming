@@ -3,47 +3,15 @@ using namespace std;
 
 void solve()
 {
-    int n, m;
-    cin >> n >> m;
+    int x, y, k;
+    cin>>x>>y>>k;
+    
+    int mx = (x +k -1)/k;
+    int my = (y+k-1)/k;
 
-    string a, b;
-    cin >> a >> b;
-
-    if(n-m != 3){
-        cout<<"No\n";
-        return;
-    }
-
-    vector<int> counta(26,0);
-    vector<int> countb(26,0);
-
-
-    for(char c: a) counta[c-'a']++;
-    for(char c: b) countb[c-'a']++;
-
-    for(int i =0;i<26;i++){
-        int rem = counta[i] - countb[i];
-
-        if(rem <0){
-            cout<<"No\n";
-            return;
-        }
-
-        char c = i+'a';
-        if(c == 's' || c == 'i' || c == 'x'){
-            if(rem != 1){
-                cout<<"No\n";
-                return;
-            }
-        }else{
-            if(rem != 0){
-                cout<<"No\n";
-                return;
-            }
-        }
-    }
-    cout<<"Yes\n";
+    cout<<max(2*mx-1,2*my)<<endl;
 }
+
 int main()
 {
     // Fast I/O
