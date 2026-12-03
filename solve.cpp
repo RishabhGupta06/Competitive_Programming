@@ -1,42 +1,43 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// void solve()
-// {
-//     int x, y, k;
-//     cin>>x>>y>>k;
-    
-//     int mx = (x +k -1)/k;
-//     int my = (y+k-1)/k;
+void solve()
+{
 
-//     cout<<max(2*mx-1,2*my)<<endl;
-// }
+    string s,t;
+    cin>>s>>t;
+    int ts = t.size();
+    int ss =0;
+    for(int i =0;i<s.size();i++){
+        if(ss<ts && (t[ss] == s[i]  || s[i] == '?')  ){
+            s[i] = t[ss];
+            ss++;
+        }
+    }
+    if(ss != ts) cout<<"No"<<endl;
+    else {
+        cout<<"Yes"<<endl;
+        for(int i =0;i<s.size();i++){
+        if(s[i] == '?'){
+            s[i] = 'a';
+        }
+        
+    }
+    cout<<s<<endl;
+    }
+
+}
 
 int main()
 {
     // Fast I/O
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
-
     int t;
-    cin >> t;
-    const int MAXN = 200000;
-int dsum[MAXN + 1];
-int pref[MAXN + 1];
-
-// Run this ONCE inside main(), before while (t--)
-for (int i = 1; i <= MAXN; i++) {
-    dsum[i] = dsum[i / 10] + (i % 10);
-    pref[i] = pref[i - 1] + dsum[i];
-}
+    cin>>t;
     while (t--)
     {
-        // solve();
-
-        int x;
-        cin>>x;
-
-        cout<<pref[x]<<endl;
+        solve();
     }
 
     return 0;
