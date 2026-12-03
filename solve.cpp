@@ -4,27 +4,16 @@ using namespace std;
 void solve()
 {
 
-    string s,t;
-    cin>>s>>t;
-    int ts = t.size();
-    int ss =0;
-    for(int i =0;i<s.size();i++){
-        if(ss<ts && (t[ss] == s[i]  || s[i] == '?')  ){
-            s[i] = t[ss];
-            ss++;
-        }
+    string s;
+    cin>>s;
+    int cut =0;
+    bool flag = false;
+    for(int i =1;i<s.size();i++){
+        if(s[i] != s[i-1]) cut++;
+        if(s[i-1] == '0' && s[i] == '1') flag = true;
     }
-    if(ss != ts) cout<<"No"<<endl;
-    else {
-        cout<<"Yes"<<endl;
-        for(int i =0;i<s.size();i++){
-        if(s[i] == '?'){
-            s[i] = 'a';
-        }
-        
-    }
-    cout<<s<<endl;
-    }
+    if(flag == false) cout<<cut+1<<endl;
+    else cout<<cut<<endl;
 
 }
 
