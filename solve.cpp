@@ -4,16 +4,37 @@ using namespace std;
 void solve()
 {
 
-    string s;
-    cin>>s;
-    int cut =0;
-    bool flag = false;
-    for(int i =1;i<s.size();i++){
-        if(s[i] != s[i-1]) cut++;
-        if(s[i-1] == '0' && s[i] == '1') flag = true;
+    int n;
+    cin>>n;
+
+    vector<int> arr(n);
+
+    for(int i =0;i<n;i++) cin>>arr[i];
+
+    sort(arr.begin(),arr.end());
+
+    int mine = INT_MAX;
+
+    int idx = 0;
+    for(int i =1;i<n;i++){
+        if(mine != min(mine,arr[i] -arr[i-1])) idx = i;
+        mine = min(mine,arr[i] -arr[i-1]);
     }
-    if(flag == false) cout<<cut+1<<endl;
-    else cout<<cut<<endl;
+    vector<int> ans(n);
+    int j =1;
+    ans[0] = arr[idx-1];
+    for(int i = idx+1;i<n;i++){
+        ans[j] = arr[i];
+        j++;
+    }
+    for(int i = 0;i<idx-1;i++){
+        ans[j] = arr[i];
+        j++;
+    }
+    ans[n-1] = arr[idx];
+
+    for(int i =0;i<n;i++) cout<<ans[i]<<" ";
+    cout<<endl;
 
 }
 
